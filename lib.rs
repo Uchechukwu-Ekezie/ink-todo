@@ -97,19 +97,19 @@ mod todo {
         #[ink::test]
         fn add_task_works() {
             let mut todo = Todo::new();
-            let id = todo.add_task(String::from("Buy milk"));
+            let id = todo.add_task(String::from("Buy garri"));
             assert_eq!(id, 0);
             assert_eq!(todo.get_tasks().len(), 1);
 
             let task = todo.get_task(id).unwrap();
-            assert_eq!(task.description, "Buy milk");
+            assert_eq!(task.description, "Buy garri");
             assert_eq!(task.completed, false);
         }
 
         #[ink::test]
         fn complete_task_works() {
             let mut todo = Todo::new();
-            let id = todo.add_task(String::from("Buy milk"));
+            let id = todo.add_task(String::from("Buy garri"));
 
             assert!(todo.complete_task(id));
             let task = todo.get_task(id).unwrap();
